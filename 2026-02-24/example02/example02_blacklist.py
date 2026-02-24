@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+import os
+from pathlib import Path
+try:
+    import readline
+except ImportError:
+    readline = None
+
+FLAG_PATH = Path(__file__).with_name("flag.txt")
+os.chdir(Path(__file__).parent)
+FLAG_PATH.write_text("flag{example02_flag}\n", encoding="utf-8")
+
+BLOCKED = [
+    "import",
+    "os",
+    "system",
+    "subprocess",
+    "open",
+    "eval",
+    "exec",
+]
+
+print("=== Example 02: Keyword blacklist ===")
+print("Goal: read flag.txt")
+print("Filter blocks these substrings:", ", ".join(BLOCKED))
+print("Type 'exit' or 'quit' to stop.")
+
+while True:
+    try:
+        expr = input(">>> ")
+    except EOFError:
+        print()
+        break
+
+    if expr.strip().lower() in {"exit", "quit"}:
+        break
+    if not expr.strip():
+        continue
+
+    lowered = expr.lower()
+    if any(token in lowered for token in BLOCKED):
+        print("Blocked by filter.")
+        continue
+
+    try:
+        result = eval(expr)
+        print("Result:", result)
+    except Exception as exc:
+        print("Error:", type(exc).__name__, exc)

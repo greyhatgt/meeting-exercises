@@ -1,0 +1,1 @@
+flag{example08_flag}
